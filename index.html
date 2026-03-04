@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lacak Lokasi Saya</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px; }
+        #result { margin-top: 20px; font-weight: bold; color: green; }
+    </style>
+</head>
+<body>
+
+    <h1>Deteksi Lokasi Saya</h1>
+    <p>Klik tombol di bawah untuk melihat lokasi Anda saat ini.</p>
+    
+    <button onclick="getLocation()">Lihat Lokasi</button>
+    
+    <div id="result"></div>
+
+    <script>
+        function getLocation() {
+            const resultDiv = document.getElementById("result");
+            
+            if (!navigator.geolocation) {
+                resultDiv.innerHTML = "Browser Anda tidak mendukung Geolocation.";
+                return;
+            }
+
+            resultDiv.innerHTML = "Sedang mencari lokasi...";
+
+            navigator.geolocation.getCurrentPosition(success, error);
+
+            function success(position) {
+                const latitude  = position.coords.latitude;
+                const longitude = position.coords.longitude;
+                
+                // Membuat link Google Maps
+                const mapLink = `https://www.google.com/maps?q=${latitude},${longitude}`;
+                
+                resultDiv.innerHTML = `
+                    <p>Latitude: ${latitude}</p>
+                    <p>Longitude: ${longitude}</p>
+                    <a href="${mapLink}" target="_blank">Lihat di Google Maps</a>
+                `;
+            }
+
+            function error() {
+                resultDiv.innerHTML = "Gagal mendapatkan lokasi. Pastikan izin lokasi diaktifkan.";
+            }
+        }
+    </script>
+
+</body>
+</html>
